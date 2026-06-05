@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+artifacts/
+*.user
+*.suo
+*.userprefs
+*.dll
+*.pdb
+*.nupkg
+*.zip

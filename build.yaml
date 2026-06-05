@@ -1,0 +1,21 @@
+---
+name: "Subtitle Nexus"
+guid: "b3e1a7c4-6f5d-4e2c-9a8b-1d2e3f4a5b6c"
+version: "0.1.0.0"
+targetAbi: "10.10.0.0"
+framework: "net8.0"
+overview: "Generate AI subtitles via subtitlenexus.com."
+description: >
+  Subtitle Nexus generates high-quality AI-translated subtitles for your
+  Jellyfin library via the Subtitle Nexus service (subtitlenexus.com). The
+  plugin runs as a scheduled task that scans for videos missing a sidecar
+  SRT in your configured subtitle language, extracts audio with ffmpeg,
+  uploads it to Nexus, polls for completion, and writes the resulting
+  `{video}.{lang}.srt` next to the source file. A per-item API endpoint
+  is also exposed for scripted use.
+category: "Subtitles"
+owner: "subtitlenexus"
+artifacts:
+  - "SubtitleNexus.dll"
+changelog: >
+  Initial release.

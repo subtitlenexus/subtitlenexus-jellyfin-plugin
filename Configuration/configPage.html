@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Subtitle Nexus</title>
+</head>
+<body>
+    <div id="SubtitleNexusConfigPage"
+         data-role="page"
+         class="page type-interior pluginConfigurationPage"
+         data-require="emby-input,emby-button,emby-select,emby-checkbox">
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="SubtitleNexusConfigForm">
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="ApiKey">API Key</label>
+                        <input id="ApiKey" name="ApiKey" type="password" is="emby-input" />
+                        <div class="fieldDescription">
+                            Your Subtitle Nexus API key from
+                            <a href="https://subtitlenexus.com/account" target="_blank" rel="noopener">subtitlenexus.com/account</a>.
+                        </div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="Domain">API Domain</label>
+                        <input id="Domain" name="Domain" type="text" is="emby-input" />
+                        <div class="fieldDescription">Nexus API host. Default: api.subtitlenexus.com.</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="Model">Model Version</label>
+                        <input id="Model" name="Model" type="text" is="emby-input" />
+                        <div class="fieldDescription">Subtitle model slug (e.g. lulu-2605, vega-preview). Default: lulu-2605.</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="SubtitleLanguage">Subtitle Language</label>
+                        <input id="SubtitleLanguage" name="SubtitleLanguage" type="text" is="emby-input" />
+                        <div class="fieldDescription">Output language code (e.g. en, es, ja). Default: en.</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="AudioLanguage">Audio Language</label>
+                        <input id="AudioLanguage" name="AudioLanguage" type="text" is="emby-input" />
+                        <div class="fieldDescription">Source audio language code (e.g. ja, en). Default: ja.</div>
+                    </div>
+
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="Visibility">Visibility</label>
+                        <select is="emby-select" id="Visibility" name="Visibility" class="emby-select-withcolor emby-select">
+                            <option value="PUBLIC">PUBLIC (shared with Nexus community)</option>
+                            <option value="UNLISTED">UNLISTED</option>
+                        </select>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="IgnoreCommunitySubs" name="IgnoreCommunitySubs" type="checkbox" is="emby-checkbox" />
+                            <span>Ignore Community Subs</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">
+                            Skip cached subtitles uploaded by other users; only reuse your own.
+                        </div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="DisableSubtitleSearch" name="DisableSubtitleSearch" type="checkbox" is="emby-checkbox" />
+                            <span>Disable Cache Search</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">
+                            Always submit a new request, skipping the cached-subtitle lookup.
+                        </div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="AutoPurchasePastDailyLimit" name="AutoPurchasePastDailyLimit" type="checkbox" is="emby-checkbox" />
+                            <span>Auto-Purchase Over Daily Limit</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">
+                            Automatically spend tokens when the daily free-download limit is hit.
+                        </div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="FfmpegPath">ffmpeg Path</label>
+                        <input id="FfmpegPath" name="FfmpegPath" type="text" is="emby-input" />
+                        <div class="fieldDescription">
+                            Absolute path to ffmpeg. Blank = use "ffmpeg" from PATH.
+                        </div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="MaxParallelJobs">Max Parallel Jobs</label>
+                        <input id="MaxParallelJobs" name="MaxParallelJobs" type="number" is="emby-input" min="1" max="16" />
+                        <div class="fieldDescription">
+                            Number of subtitle jobs to run concurrently in the scan task. Default 1.
+                        </div>
+                    </div>
+
+                    <div>
+                        <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <script type="text/javascript">
+            var SubtitleNexusConfig = {
+                pluginUniqueId: 'b3e1a7c4-6f5d-4e2c-9a8b-1d2e3f4a5b6c'
+            };
+
+            document.querySelector('#SubtitleNexusConfigPage')
+                .addEventListener('pageshow', function () {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(SubtitleNexusConfig.pluginUniqueId).then(function (config) {
+                        document.querySelector('#ApiKey').value = config.ApiKey || '';
+                        document.querySelector('#Domain').value = config.Domain || '';
+                        document.querySelector('#Model').value = config.Model || '';
+                        document.querySelector('#SubtitleLanguage').value = config.SubtitleLanguage || '';
+                        document.querySelector('#AudioLanguage').value = config.AudioLanguage || '';
+                        document.querySelector('#Visibility').value = config.Visibility || 'PUBLIC';
+                        document.querySelector('#IgnoreCommunitySubs').checked = !!config.IgnoreCommunitySubs;
+                        document.querySelector('#DisableSubtitleSearch').checked = !!config.DisableSubtitleSearch;
+                        document.querySelector('#AutoPurchasePastDailyLimit').checked = !!config.AutoPurchasePastDailyLimit;
+                        document.querySelector('#FfmpegPath').value = config.FfmpegPath || '';
+                        document.querySelector('#MaxParallelJobs').value = config.MaxParallelJobs || 1;
+                        Dashboard.hideLoadingMsg();
+                    });
+                });
+
+            document.querySelector('#SubtitleNexusConfigForm')
+                .addEventListener('submit', function (e) {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(SubtitleNexusConfig.pluginUniqueId).then(function (config) {
+                        config.ApiKey = document.querySelector('#ApiKey').value;
+                        config.Domain = document.querySelector('#Domain').value;
+                        config.Model = document.querySelector('#Model').value;
+                        config.SubtitleLanguage = document.querySelector('#SubtitleLanguage').value;
+                        config.AudioLanguage = document.querySelector('#AudioLanguage').value;
+                        config.Visibility = document.querySelector('#Visibility').value;
+                        config.IgnoreCommunitySubs = document.querySelector('#IgnoreCommunitySubs').checked;
+                        config.DisableSubtitleSearch = document.querySelector('#DisableSubtitleSearch').checked;
+                        config.AutoPurchasePastDailyLimit = document.querySelector('#AutoPurchasePastDailyLimit').checked;
+                        config.FfmpegPath = document.querySelector('#FfmpegPath').value;
+                        config.MaxParallelJobs = parseInt(document.querySelector('#MaxParallelJobs').value, 10) || 1;
+                        ApiClient.updatePluginConfiguration(SubtitleNexusConfig.pluginUniqueId, config).then(function (result) {
+                            Dashboard.processPluginConfigurationUpdateResult(result);
+                        });
+                    });
+                    e.preventDefault();
+                    return false;
+                });
+        </script>
+    </div>
+</body>
+</html>
